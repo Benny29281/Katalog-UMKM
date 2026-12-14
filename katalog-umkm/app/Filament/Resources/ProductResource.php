@@ -29,6 +29,13 @@ class ProductResource extends Resource
 
     protected static ?int $navigationSort = 1;
 
+    protected static ?string $recordTitleAttribute = 'name';
+
+    public static function getGloballySearchableAttributes(): array
+    {
+        return ['name', 'sku'];
+    }
+
     /** Staff hanya boleh mengubah stok & status aktif. */
     protected static function lockedForStaff(): \Closure
     {

@@ -28,21 +28,28 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->brandName('Katalog UMKM')
+            ->brandLogo(fn () => view('filament.brand'))
             ->colors([
-                'primary' => Color::Green,
+                'primary' => Color::Blue,
             ])
+            ->font('Plus Jakarta Sans')
+            ->darkMode(false)
+            ->maxContentWidth(\Filament\Support\Enums\MaxWidth::Full)
             ->navigationGroups(['Penjualan', 'Katalog', 'Pengaturan', 'Platform'])
             ->databaseNotifications(false)
-            ->sidebarCollapsibleOnDesktop()
+            ->renderHook(
+                \Filament\View\PanelsRenderHook::HEAD_END,
+                fn () => new \Illuminate\Support\HtmlString('<link rel="stylesheet" href="' . asset('css/admin-theme.css') . '?v=' . @filemtime(public_path('css/admin-theme.css')) . '">'),
+            )
+            ->renderHook(
+                \Filament\View\PanelsRenderHook::SIDEBAR_FOOTER,
+                fn () => view('filament.sidebar-card'),
+            )
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
-            ->pages([
-                Pages\Dashboard::class,
-            ])
+            ->pages([])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
-            ->widgets([
-                Widgets\AccountWidget::class,
-            ])
+            ->widgets([])
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,

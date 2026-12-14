@@ -114,5 +114,10 @@ class DatabaseSeeder extends Seeder
             'wholesale_price' => 6000,
             'wholesale_min_qty' => 10,
         ]);
+
+        // Riwayat pesanan demo (tidak dipakai saat automated test).
+        if (! app()->runningUnitTests()) {
+            $this->call(DemoOrderSeeder::class);
+        }
     }
 }
